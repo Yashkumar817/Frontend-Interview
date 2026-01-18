@@ -8,12 +8,14 @@ function App() {
   const [selectedBlog, setSelectedBlog] = useState<number | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
       <Header
         onCreateBlogClick={() => {
           setSelectedBlog(null);
+          setSelectedCategory(null);
           setIsCreateOpen(true);
           setIsCategoriesOpen(false);
           requestAnimationFrame(() => {
@@ -25,6 +27,7 @@ function App() {
         }}
         onHomeClick={() => {
           setSelectedBlog(null);
+          setSelectedCategory(null);
           setIsCreateOpen(false);
           setIsCategoriesOpen(false);
         }}
@@ -67,6 +70,13 @@ function App() {
                   <BlogList
                     onSelect={setSelectedBlog}
                     showCategories={isCategoriesOpen}
+                    selectedCategory={selectedCategory}
+                    onCategorySelect={(category) => {
+                      setSelectedBlog(null);
+                      setSelectedCategory((prev) =>
+                        prev === category ? null : category
+                      );
+                    }}
                   />
                 </div>
               </div>
@@ -97,6 +107,11 @@ function App() {
                 <BlogList
                   onSelect={setSelectedBlog}
                   showCategories={isCategoriesOpen}
+                  selectedCategory={selectedCategory}
+                  onCategorySelect={(category) => {
+                    setSelectedBlog(null);
+                    setSelectedCategory((prev) => prev === category ? null : category);
+                  }}
                 />
               </div>
             </div>
